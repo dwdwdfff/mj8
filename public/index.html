@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp AI Bot - بوت واتساب الذكي</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-whatsapp"></i>
+                    <h1>بوت واتساب الذكي</h1>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="statusText">غير متصل</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="connection">
+                    <i class="fas fa-qrcode"></i>
+                    الاتصال
+                </button>
+                <button class="tab-btn" data-tab="business">
+                    <i class="fas fa-store"></i>
+                    البزنس
+                </button>
+                <button class="tab-btn" data-tab="products">
+                    <i class="fas fa-box"></i>
+                    المنتجات
+                </button>
+                <button class="tab-btn" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    الإعدادات
+                </button>
+                <button class="tab-btn" data-tab="logs">
+                    <i class="fas fa-list"></i>
+                    السجلات
+                </button>
+                <button class="tab-btn" data-tab="excel">
+                    <i class="fas fa-file-excel"></i>
+                    ملفات Excel
+                </button>
+            </nav>
+
+            <!-- Connection Tab -->
+            <div class="tab-content active" id="connection">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-qrcode"></i> ربط واتساب</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="qr-section">
+                            <!-- Phone Number Input Section -->
+                            <div class="phone-input-section">
+                                <div class="form-group">
+                                    <label for="phoneNumber">رقم الهاتف (اختياري):</label>
+                                    <div class="input-group">
+                                        <input type="tel" id="phoneNumberInput" class="form-control" placeholder="مثال: +966501234567 أو 0501234567" dir="ltr">
+                                        <button type="button" class="btn btn-outline" id="clearPhone">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <small class="help-text">
+                                        يمكنك إدخال رقم الهاتف لإنشاء رمز QR مخصص، أو تركه فارغاً للاتصال العادي
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="qr-container" id="qrContainer">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>انقر على "إنشاء رمز QR" لبدء الاتصال</p>
+                                </div>
+                            </div>
+                            <div class="qr-actions">
+                                <button class="btn btn-primary" id="generateQR">
+                                    <i class="fas fa-sync-alt"></i>
+                                    إنشاء رمز QR
+                                </button>
+                                <button class="btn btn-danger" id="disconnect" style="display: none;">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    قطع الاتصال
+                                </button>
+                            </div>
+                        </div>
+                        <div class="connection-info">
+                            <div class="info-item">
+                                <span class="label">حالة الاتصال:</span>
+                                <span class="value" id="connectionInfo">غير متصل</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">رقم الهاتف:</span>
+                                <span class="value" id="phoneNumber">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Tab -->
+            <div class="tab-content" id="business">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-store"></i> معلومات البزنس</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="businessForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessName">اسم البزنس:</label>
+                                    <input type="text" id="businessName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessPhone">رقم الهاتف:</label>
+                                    <input type="tel" id="businessPhone" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="businessDescription">وصف البزنس:</label>
+                                <textarea id="businessDescription" class="form-control" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessEmail">البريد الإلكتروني:</label>
+                                    <input type="email" id="businessEmail" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessAddress">العنوان:</label>
+                                    <input type="text" id="businessAddress" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="paymentMethods">طرق الدفع المتاحة:</label>
+                                <div class="checkbox-group" id="paymentMethods">
+                                    <label><input type="checkbox" value="نقداً عند الاستلام"> نقداً عند الاستلام</label>
+                                    <label><input type="checkbox" value="تحويل بنكي"> تحويل بنكي</label>
+                                    <label><input type="checkbox" value="فيزا/ماستركارد"> فيزا/ماستركارد</label>
+                                    <label><input type="checkbox" value="مدى"> مدى</label>
+                                    <label><input type="checkbox" value="أبل باي"> أبل باي</label>
+                                    <label><input type="checkbox" value="STC Pay"> STC Pay</label>
+                                    <label><input type="checkbox" value="تابي (تقسيط)"> تابي (تقسيط)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="deliveryFee">رسوم التوصيل:</label>
+                                    <input type="number" id="deliveryFee" class="form-control" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="freeDeliveryMinimum">الحد الأدنى للتوصيل المجاني:</label>
+                                    <input type="number" id="freeDeliveryMinimum" class="form-control" min="0">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="returnPolicy">سياسة الإرجاع:</label>
+                                <textarea id="returnPolicy" class="form-control" rows="2"></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i>
+                                    حفظ معلومات البزنس
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-content" id="products">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-box"></i> إدارة المنتجات</h2>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            إضافة منتج جديد
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Products Search -->
+                        <div class="search-section">
+                            <div class="search-bar">
+                                <input type="text" id="productSearch" class="form-control" placeholder="البحث في المنتجات...">
+                                <button class="btn btn-outline" id="searchBtn">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="filter-options">
+                                <select id="categoryFilter" class="form-control">
+                                    <option value="">جميع الفئات</option>
+                                </select>
+                                <select id="brandFilter" class="form-control">
+                                    <option value="">جميع الماركات</option>
+                                </select>
+                                <select id="stockFilter" class="form-control">
+                                    <option value="">جميع المنتجات</option>
+                                    <option value="instock">متوفر</option>
+                                    <option value="outofstock">غير متوفر</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Products List -->
+                        <div class="products-container" id="productsContainer">
+                            <div class="products-placeholder">
+                                <i class="fas fa-box-open"></i>
+                                <p>لا توجد منتجات بعد</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Products Stats -->
+                        <div class="products-stats" id="productsStats">
+                            <div class="stat-item">
+                                <span class="stat-label">إجمالي المنتجات:</span>
+                                <span class="stat-value" id="totalProducts">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">متوفر:</span>
+                                <span class="stat-value" id="inStockProducts">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">غير متوفر:</span>
+                                <span class="stat-value" id="outOfStockProducts">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-robot"></i> إعدادات الذكاء الاصطناعي</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="aiSettingsForm">
+                            <div class="form-group">
+                                <label for="aiEnabled">
+                                    <input type="checkbox" id="aiEnabled">
+                                    تفعيل الذكاء الاصطناعي
+                                </label>
+                            </div>
+                            
+                            <div class="ai-settings" id="aiSettings" style="display: none;">
+                                <div class="form-group">
+                                    <label for="geminiModel">نموذج Gemini:</label>
+                                    <select id="geminiModel" class="form-control" disabled>
+                                        <option value="gemini-pro" selected>Gemini Pro (ثابت)</option>
+                                    </select>
+                                    <small class="help-text">النموذج ثابت في النظام</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="geminiApiKey">مفتاح API الخاص بـ Gemini:</label>
+                                    <div class="input-group">
+                                        <input type="password" id="geminiApiKey" class="form-control" value="AIzaSyAxLbkJYVDUv-8o0Wp9W0mb-zcjQE0IwvA" disabled>
+                                        <button type="button" class="btn btn-outline" id="toggleApiKey">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <small class="help-text">
+                                        مفتاح API ثابت في النظام - لا يمكن تغييره
+                                    </small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="aiPrompt">التعليمات الأساسية للذكاء الاصطناعي:</label>
+                                    <textarea id="aiPrompt" class="form-control" rows="4" placeholder="أدخل التعليمات التي تريد أن يتبعها الذكاء الاصطناعي...">أنت مساعد مبيعات ذكي ومتخصص في خدمة العملاء. مهمتك هي مساعدة العملاء في الاستفسار عن المنتجات وتقديم المعلومات حول البزنس. كن ودوداً ومفيداً واستخدم المعلومات المتاحة لديك عن البزنس والمنتجات للإجابة على الأسئلة. إذا سأل العميل عن منتج معين، قدم له تفاصيل شاملة تشمل السعر والمميزات والتوفر. إذا سأل عن معلومات البزنس مثل ساعات العمل أو طرق الدفع أو التوصيل، قدم له المعلومات الدقيقة.</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i>
+                                    حفظ الإعدادات
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div class="tab-content" id="logs">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> سجل الرسائل</h2>
+                        <button class="btn btn-outline btn-sm" id="clearLogs">
+                            <i class="fas fa-trash"></i>
+                            مسح السجل
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="logs-container" id="logsContainer">
+                            <div class="log-placeholder">
+                                <i class="fas fa-inbox"></i>
+                                <p>لا توجد رسائل بعد</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة منتج جديد</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">اسم المنتج:</label>
+                            <input type="text" id="productName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBrand">الماركة:</label>
+                            <input type="text" id="productBrand" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">الفئة:</label>
+                            <input type="text" id="productCategory" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">السعر:</label>
+                            <input type="number" id="productPrice" class="form-control" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productOriginalPrice">السعر الأصلي (اختياري):</label>
+                            <input type="number" id="productOriginalPrice" class="form-control" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="productQuantity">الكمية:</label>
+                            <input type="number" id="productQuantity" class="form-control" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">الوصف:</label>
+                        <textarea id="productDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productFeatures">المميزات (كل مميزة في سطر منفصل):</label>
+                        <textarea id="productFeatures" class="form-control" rows="4" placeholder="مميزة 1&#10;مميزة 2&#10;مميزة 3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productTags">الكلمات المفتاحية (مفصولة بفاصلة):</label>
+                        <input type="text" id="productTags" class="form-control" placeholder="كلمة1, كلمة2, كلمة3">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="productInStock" checked>
+                            متوفر للبيع
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i>
+                            حفظ المنتج
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelProduct">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Excel Tab -->
+        <div class="tab-content" id="excel">
+            <div class="excel-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-excel"></i> ملفات Excel</h2>
+                    <p>تحميل البيانات المحفوظة في ملفات Excel</p>
+                </div>
+
+                <!-- Excel Stats -->
+                <div class="excel-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="customersCount">0</h3>
+                            <p>العملاء</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="messagesCount">0</h3>
+                            <p>الرسائل</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="meetingsCount">0</h3>
+                            <p>طلبات الاجتماعات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="salesCount">0</h3>
+                            <p>طلبات المبيعات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Buttons -->
+                <div class="download-section">
+                    <h3><i class="fas fa-download"></i> تحميل الملفات</h3>
+                    <div class="download-buttons">
+                        <button class="download-btn" onclick="downloadExcel('customers')">
+                            <i class="fas fa-users"></i>
+                            تحميل ملف العملاء
+                        </button>
+                        <button class="download-btn" onclick="downloadExcel('messages')">
+                            <i class="fas fa-comments"></i>
+                            تحميل ملف الرسائل
+                        </button>
+                        <button class="download-btn" onclick="downloadExcel('meetings')">
+                            <i class="fas fa-calendar"></i>
+                            تحميل ملف الاجتماعات
+                        </button>
+                        <button class="download-btn" onclick="downloadExcel('sales')">
+                            <i class="fas fa-handshake"></i>
+                            تحميل ملف طلبات المبيعات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Refresh Button -->
+                <div class="refresh-section">
+                    <button class="refresh-btn" onclick="refreshExcelStats()">
+                        <i class="fas fa-sync-alt"></i>
+                        تحديث الإحصائيات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

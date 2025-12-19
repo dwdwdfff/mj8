@@ -1,0 +1,20 @@
+
+> whatsapp-claude-bot@1.0.0 start
+> node server.js
+
+⚠️ ملف بيانات اعتماد Google غير موجود. يرجى إضافة google-credentials.json
+🚀 الخادم يعمل على المنفذ 12000
+🌐 الرابط: http://localhost:12000
+📱 WhatsApp Bot جاهز للاستخدام
+✅ تم تحميل بيانات البزنس بنجاح
+✅ تم تهيئة ملفات Excel بنجاح
+✅ تم تحميل بيانات المنتجات بنجاح
+عميل جديد متصل: TUDFpHyWYglui2CsAAAB
+عميل جديد متصل: rnaG3qzzDOLd_c32AAAD
+عميل منقطع: TUDFpHyWYglui2CsAAAB
+عميل جديد متصل: r4akjO0DzAkOWTJxAAAF
+تم تغيير حالة AI: false
+عميل منقطع: r4akjO0DzAkOWTJxAAAF
+عميل جديد متصل: G8ASJ8g7L6V9ZteSAAAH
+تم تغيير حالة AI: false
+عميل منقطع: G8ASJ8g7L6V9ZteSAAAH
